@@ -1,7 +1,7 @@
 {
   "name": "opencode-message-outline",
-  "version": "0.2.0",
-  "description": "Preview prompts and replies from a compact outline and jump to any turn in OpenCode Desktop V2.",
+  "version": "0.3.0",
+  "description": "Search prompts, preview replies and navigate long OpenCode Desktop V2 chats with a left or right outline.",
   "license": "MIT",
   "author": "young-957",
   "repository": {

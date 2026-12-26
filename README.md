@@ -1,62 +1,69 @@
 # Message Outline · 消息导航
 
-在 **OpenCode Desktop V2** 的长对话中找回之前的回答。每条提问在右侧对应一枚刻度。悬停预览提问和回复摘录，点击回到原文。
+在 **OpenCode Desktop V2** 里找回之前的回答。每条提问对应一枚刻度或一个数字。悬停预览问答，点击回到原文，也可以按关键词或序号搜索当前会话的提问。
 
-Preview prompts and replies from the right edge of a long OpenCode Desktop conversation. Click a mark to jump back to that turn. [English guide](#english)
+Find an earlier answer in OpenCode Desktop V2. Search prompts, hover to preview replies and click to jump. [English guide](#english)
 
-![悬停在第 133 枚刻度上，预览提问、回复、序号和时间。演示会话共 134 次提问。](./message-outline-preview.png)
+![左图为浅色主题下的左侧序号，右图为深色主题下的右侧刻度。两侧都能悬停预览问答。](./message-outline-preview.png)
 
 ## 安装
 
-已在 macOS 上的官方 OpenCode Desktop 2.6.4 验证。使用实验性 GUI 接口 `1.22`，界面为中文。仅用于桌面端。
-
-在终端运行下面的命令，将插件加入 OpenCode 全局配置。
+在终端运行下面的命令，从 [npm](https://www.npmjs.com/package/opencode-message-outline) 安装到 OpenCode 全局配置。
 
 ```sh
-opencode plugin add github:young-957/opencode-message-outline
+opencode plugin add opencode-message-outline
 ```
 
-也可以[下载 ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.2.0/opencode-message-outline-0.2.0.zip) 手动安装。解压后把 `message-outline` 文件夹放到 `~/.config/opencode/plugins/`，确认 `~/.config/opencode/plugins/message-outline/plugin.toml` 存在。两种方式选一种即可。
+也可以用 `opencode plugin add github:young-957/opencode-message-outline`，或[下载 v0.3.0 ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.3.0/opencode-message-outline-0.3.0.zip)，解压后将 `message-outline` 文件夹放入 `~/.config/opencode/plugins/`。三种方式选一种即可。手动升级时替换原目录，保留同一插件 ID。
 
-打开「设置 → 扩展 → 插件」，找到 **Message Outline**。首次出现授权提示时，确认来源和代码后启用。打开有提问的会话即可使用。无需单独编译插件。
+在「设置 → 扩展 → 插件」找到 **Message Outline**，核对来源后启用。打开有提问的会话即可使用。已在 macOS 上的官方 OpenCode Desktop 2.6.4 和 2.6.7 验证，使用实验性 GUI 接口 `1.22`，仅支持桌面端。
 
 ## 使用
 
-| 操作 | 效果 |
-| --- | --- |
-| 指针移到一枚刻度上 | 查看提问、回复摘录、序号、时间及附件信息 |
-| 点击刻度 | 跳到提问并高亮。官方 2.6.4 使用即时跳转 |
-| 在刻度上使用滚轮或触控板 | 浏览更多历史提问，正文保持原位 |
-| 拖动导航条左边缘 | 调整宽度，也可以在设置中调整宽度与刻度间距 |
-| `⌘⇧O`（macOS）或 `Ctrl+Shift+O`（其他平台） | 切换显示和隐藏。窄窗口会自动隐藏 |
+| 操作 | macOS | Windows / Linux |
+| --- | --- | --- |
+| 显示或隐藏导航条 | `⌘⇧O` | `Ctrl+Shift+O` |
+| 搜索历史提问 | `⌘⌥O` | `Ctrl+Alt+O` |
+| 上一条 / 下一条提问 | `⌘⌥↑` / `⌘⌥↓` | `Ctrl+Alt+↑` / `Ctrl+Alt+↓` |
 
-如果只读到了部分历史，点击 `↻` 重试。很长的会话里，桌面端需要分页加载正文，定位到很早的提问时可能需要再点一次。
+- 点击放大镜，输入提问里的关键词或 `#12` 这样的序号。选择结果并按回车定位。搜索范围为每条提问展示文本的前 2048 个 UTF-16 码元，回复仅用于预览。
+- 点击上箭头回到第一条提问，点击下箭头滚到会话底部。在刻度上滚动可浏览更多提问，正文保持原位。悬停查看提问、回复摘录、时间和附件信息。
+- 默认保留右侧刻度。插件设置里可切换左右位置、刻度或数字，调整宽度和间距。拖动靠近正文的边缘也能调宽。窄窗口自动隐藏。界面跟随 OpenCode 的语言设置，中文以外使用英文。
+- 左侧使用浮层，无法自动跟随项目侧栏宽度。若挡住正文，在设置里调整「左侧偏移」，默认 264，收起侧栏时可试 8。系统快捷键冲突时，可在 OpenCode 的快捷键设置里搜索 `Message Outline` 改键。
 
-## 数据和卸载
+长会话的正文由桌面端分页加载，极早的消息可能需要再点一次。出现 `↻` 时可点击重试。如果旧提问被原地编辑，运行命令面板里的「消息导航 · 重新加载历史」可清空缓存并重读当前会话。
 
-插件从当前会话连接的 OpenCode 服务读取历史，在内存里整理预览，过滤工具调用和推理片段。它不向第三方发送会话内容，也不调用模型生成摘要。插件只持久化显隐、宽度和刻度间距，清单声明 `capabilities = []`。
+## 数据与卸载
 
-可以在插件设置中关闭它。手动安装的用户可以移走 `message-outline` 文件夹。通过上述 GitHub 命令安装的用户可运行 `opencode plugin remove github:young-957/opencode-message-outline` 卸载。
+插件从当前连接的 OpenCode 服务读取历史，过滤推理片段和工具调用。每个窗口在内存中额外缓存最近 10 个已完整读取的非活动会话，合计最多 16000 个消息 ID。切回时先展示缓存，再增量更新。隐藏导航会清空缓存。只持久化显隐、位置、左侧偏移、样式、宽度和间距。插件不调用模型，也不向第三方发送会话内容，清单声明 `capabilities = []`。
+
+从 npm 安装可运行 `opencode plugin remove opencode-message-outline`。使用 GitHub 或指定版本安装时，将命令末尾替换为安装时的完整标识。手动安装则移走 `message-outline` 文件夹。
 
 ## English
 
-Tested on the official OpenCode Desktop 2.6.4 for macOS with experimental GUI contract `1.22`. Controls and labels are in Chinese. The plugin runs in Desktop and has no server or terminal component.
-
-Install from GitHub with the OpenCode CLI.
+Tested on macOS with official OpenCode Desktop 2.6.4 and 2.6.7, experimental GUI contract `1.22`. Desktop only. Labels follow the app language, with Chinese and English support.
 
 ```sh
-opencode plugin add github:young-957/opencode-message-outline
+opencode plugin add opencode-message-outline
 ```
 
-For a manual install, [download the ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.2.0/opencode-message-outline-0.2.0.zip), extract it and place the `message-outline` folder in `~/.config/opencode/plugins/`. Choose one installation method.
+Alternatively, run `opencode plugin add github:young-957/opencode-message-outline` or extract the [v0.3.0 ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.3.0/opencode-message-outline-0.3.0.zip) into `~/.config/opencode/plugins/`. Choose one method. Review and enable **Message Outline** under **Settings → Extensions → Plugins**.
 
-Review the plugin under **Settings → Extensions → Plugins** and approve **Message Outline** if prompted. Open a session with at least one prompt. Hover for a preview, click to jump, scroll over the marks to browse older prompts and drag the left edge to resize. Toggle with `Cmd+Shift+O` on macOS or `Ctrl+Shift+O` elsewhere. The outline hides in narrow windows.
+| Action | macOS | Windows / Linux |
+| --- | --- | --- |
+| Show or hide | `Cmd+Shift+O` | `Ctrl+Shift+O` |
+| Find a prompt | `Cmd+Option+O` | `Ctrl+Alt+O` |
+| Previous / next prompt | `Cmd+Option+↑` / `↓` | `Ctrl+Alt+↑` / `↓` |
 
-Desktop 2.6.4 jumps instantly. Very old turns may need a second click while the app loads earlier messages. The plugin reads history from your current OpenCode server and stores only visibility, width and spacing. It makes no third-party requests. To uninstall, remove the local plugin directory or run `opencode plugin remove` with the original package specifier.
+Use the magnifier to search the first 2048 UTF-16 units of each displayed prompt by keyword or number, such as `#12`. Press Enter to jump. Hover for a reply excerpt, click to highlight a turn, or scroll over the outline to browse without moving the chat. The arrows go to the first prompt and the bottom of the conversation. Very old messages may take a second click while Desktop loads earlier pages. Click `↻` to retry an incomplete load.
+
+Right-side marks are the default. Choose a side and switch between marks and numbers in plugin settings. Drag the inner edge to resize. The left overlay has a manual offset of 264 points. Try 8 with the sidebar collapsed. Narrow windows hide the outline. You can rebind commands in Settings → Shortcuts.
+
+History comes from the current OpenCode server. No third-party requests or model calls. Each window keeps up to 10 complete inactive sessions in memory, capped at 16,000 message IDs in total. Hiding the outline clears the cache. Run **Message Outline · Reload history** after in-place edits to old prompts. Only display preferences persist. To uninstall, run `opencode plugin remove` with the original package specifier or remove the manually installed folder.
 
 ## Development
 
-The desktop host loads TypeScript directly. For local checks with Node.js 22.18+ and npm, run the following in a source checkout.
+Desktop loads the TypeScript source directly. Run these checks with Node.js 22.18+ and npm.
 
 ```sh
 npm install --ignore-scripts
@@ -64,5 +71,7 @@ npm run typecheck
 npm test
 npm pack --dry-run
 ```
+
+Thanks to [@lblblong](https://github.com/lblblong/opencode-message-outline/commit/f3c9c8e306fbc54d3a8972d15332521d2e2c31bb) for exploring left-side navigation and bounded session caching.
 
 [Report an issue](https://github.com/young-957/opencode-message-outline/issues) · [OpenCode GUI API](https://opencode.ai/docs/build/plugins/gui/) · [Plugin installation](https://opencode.ai/docs/plugins/) · [MIT License](./LICENSE)
