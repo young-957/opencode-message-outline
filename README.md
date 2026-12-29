@@ -14,7 +14,7 @@ Find an earlier answer in OpenCode Desktop V2. Search prompts, hover to preview 
 opencode plugin add opencode-message-outline
 ```
 
-也可以用 `opencode plugin add github:young-957/opencode-message-outline`，或[下载 v0.3.0 ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.3.0/opencode-message-outline-0.3.0.zip)，解压后将 `message-outline` 文件夹放入 `~/.config/opencode/plugins/`。三种方式选一种即可。手动升级时替换原目录，保留同一插件 ID。
+也可以用 `opencode plugin add github:young-957/opencode-message-outline`，或[下载 v0.3.1 ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.3.1/opencode-message-outline-0.3.1.zip)，解压后将 `message-outline` 文件夹放入 `~/.config/opencode/plugins/`。三种方式选一种即可。手动升级时替换原目录，保留同一插件 ID。
 
 在「设置 → 扩展 → 插件」找到 **Message Outline**，核对来源后启用。打开有提问的会话即可使用。已在 macOS 上的官方 OpenCode Desktop 2.6.4 和 2.6.7 验证，使用实验性 GUI 接口 `1.22`，仅支持桌面端。
 
@@ -47,7 +47,7 @@ Tested on macOS with official OpenCode Desktop 2.6.4 and 2.6.7, experimental GUI
 opencode plugin add opencode-message-outline
 ```
 
-Alternatively, run `opencode plugin add github:young-957/opencode-message-outline` or extract the [v0.3.0 ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.3.0/opencode-message-outline-0.3.0.zip) into `~/.config/opencode/plugins/`. Choose one method. Review and enable **Message Outline** under **Settings → Extensions → Plugins**.
+Alternatively, run `opencode plugin add github:young-957/opencode-message-outline` or extract the [v0.3.1 ZIP](https://github.com/young-957/opencode-message-outline/releases/download/v0.3.1/opencode-message-outline-0.3.1.zip) into `~/.config/opencode/plugins/`. Choose one method. Review and enable **Message Outline** under **Settings → Extensions → Plugins**.
 
 | Action | macOS | Windows / Linux |
 | --- | --- | --- |

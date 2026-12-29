@@ -35,6 +35,7 @@ export default plugin.defineWindow((ctx) => {
   const I18n = ctx.GetService("I18n")
   const Dialog = ctx.GetService("Dialog")
   const Commands = ctx.GetService("Commands")
+  const App = ctx.GetService("App")
   const zh = () => I18n.Locale().tag.toLowerCase().startsWith("zh")
   const t = (cn: string, en: string) => zh() ? cn : en
   const visible = Store.Value("visible", true)
@@ -146,6 +147,12 @@ export default plugin.defineWindow((ctx) => {
   }
 
   Sessions.RoutedChanged.Connect(session => open(session))
+  App.RouteChanged.Connect(next => {
+    if (next.kind === "session" && (!next.sessionId || next.sessionId === route?.id)) return
+    hovered = -1
+    drag = undefined
+    changed.Fire()
+  })
   Timeline.ActiveMessageChanged.Connect(() => {
     // Clicking a tick should not slide another question under the stationary pointer.
     if (hovered === -1) follow()
@@ -274,6 +281,8 @@ export default plugin.defineWindow((ctx) => {
 
   function outline(onLeft: boolean, props: WindowEdgeSlotProps) {
     changed.Version()
+    const view = App.Route()
+    if (view.kind !== "session" || (view.sessionId && view.sessionId !== route?.id)) return null
     if (!visible.Get() || onLeft !== left.Get() || Layout.Narrow() || !route || props.sessionId !== route.id) return null
     if (!rows.length && !partial) return null
     const token = generation

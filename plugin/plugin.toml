@@ -1,7 +1,7 @@
 #:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
 id = "message-outline"
 name = "Message Outline"
-version = "0.3.0"
+version = "0.3.1"
 contract = "1.22"
 entry = "init.ts"
 description = "Search prompts, preview replies and jump between turns. 搜索提问、预览回复、左右侧导航。"
